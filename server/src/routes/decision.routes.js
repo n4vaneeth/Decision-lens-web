@@ -1,6 +1,7 @@
 import { Router } from "express";
 import {
   createDecision,
+  deleteDecision,
   getDecision,
   listDecisions,
   previewDecision,
@@ -14,5 +15,6 @@ router.get("/", listDecisions);
 router.post("/", validate(decisionSchema), createDecision);
 router.post("/preview", validate(decisionSchema), previewDecision);
 router.get("/:id", getDecision);
+router.delete("/:id", deleteDecision);
 
 export default router;

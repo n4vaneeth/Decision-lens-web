@@ -9,7 +9,7 @@ async function request(path = "", options = {}) {
     throw new Error("Cannot reach the server");
   }
 
-  const data = await response.json().catch(() => null);
+  const data = response.status === 204 ? null : await response.json().catch(() => null);
   if (!response.ok) {
     const message = data?.details?.[0]?.message ?? data?.error;
     throw new Error(message ?? "Cannot reach the server. Is it running?");
@@ -24,3 +24,5 @@ export const createDecision = (decision) =>
 
 export const previewDecision = (decision) =>
   request("/preview", { method: "POST", body: JSON.stringify(decision) });
+
+export const deleteDecision = (id) => request(`/${id}`, { method: "DELETE" });

@@ -1,4 +1,25 @@
-export default function DecisionList({ decisions, loading, error, onOpen, onNew }) {
+import { useState } from "react";
+import { deleteDecision } from "../api.js";
+
+export default function DecisionList({ decisions, loading, error, onOpen, onNew, onDeleted }) {
+  const [deletingId, setDeletingId] = useState(null);
+
+  async function handleDelete(decision) {
+    if (!window.confirm(`Delete "${decision.title}"?`)) {
+      return;
+    }
+    setDeletingId(decision._id);
+    try {
+      await deleteDecision(decision._id);
+      onDeleted(decision._id);
+    } catch (err) {
+      // The list stays unchanged; report the error through the parent
+      console.error(err.message);
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
   return (
     <section>
       <div className="row">
@@ -22,6 +43,9 @@ export default function DecisionList({ decisions, loading, error, onOpen, onNew 
               </p>
             </div>
             <button onClick={() => onOpen(decision)}>Open</button>
+            <button onClick={() => handleDelete(decision)} disabled={deletingId === decision._id}>
+              Delete
+            </button>
           </li>
         ))}
       </ul>

@@ -11,6 +11,15 @@ export async function createDecision(req, res) {
   res.status(201).json(withResults(decision));
 }
 
+export async function deleteDecision(req, res) {
+  const decision = await Decision.findById(req.params.id);
+  if (!decision) {
+    return res.status(404).json({ error: "Decision not found" });
+  }
+  await decision.deleteOne();
+  res.status(204).send();
+}
+
 export async function listDecisions(req, res) {
   const decisions = await Decision.find().sort({ createdAt: -1 });
   res.json(decisions.map(withResults));

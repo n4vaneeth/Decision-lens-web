@@ -28,6 +28,10 @@ export default function App() {
     openDecision(decision);
   }
 
+  function handleDeleted(id) {
+    setDecisions(decisions.filter((d) => d._id !== id));
+  }
+
   return (
     <main>
       <header>
@@ -42,6 +46,7 @@ export default function App() {
           error={error}
           onOpen={openDecision}
           onNew={() => setView("form")}
+          onDeleted={handleDeleted}
         />
       )}
       {view === "form" && (

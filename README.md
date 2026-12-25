@@ -11,7 +11,7 @@ Inspired by my brother's Decision Lens CLI tool, rebuilt as a web app.
 - See how many points each criterion contributes
 - Move the weight sliders to see whether the winner changes
 - Save decisions in MongoDB and reopen them later
-
+- Delete decisions, with a confirmation first
 ## Technologies
 
 - **Frontend:** React, Vite
@@ -52,7 +52,7 @@ An option's total is the sum of its contributions.
 | POST | `/api/decisions` | Create a decision |
 | GET | `/api/decisions/:id` | Get one decision |
 | POST | `/api/decisions/preview` | Score a decision without saving it |
-
+| DELETE | `/api/decisions/:id` | Delete a decision |
 ## Setup
 
 You need Node.js 22.12 or newer and a MongoDB connection string.
@@ -105,7 +105,7 @@ I used Code0 for the tasks below. I also used Claude for planning, for much of t
 
 1. **Understanding the project:** Code0 explained the repo structure and listed what was missing.
 2. **Scoring tests:** Code0 wrote five unit tests. The tie and flip tests in its first draft had wrong expected results, which were corrected before use.
-3. **TODO: delete feature**
+3. **Delete feature:** Code0 added the delete route, controller, API call and button across five files. I tested cancelling, confirming and refreshing the page.
 4. **TODO: API tests**
 
 ## Known limitations
